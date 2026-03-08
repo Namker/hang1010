@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bó hoa 8/3</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        overflow: hidden;
+        background: radial-gradient(
+          circle at top,
+          #73557f 0%,
+          #815b8f 18%,
+          #9a69a0 42%,
+          #b66ca6 70%,
+          #cf88b7 100%
+        );
+      }
+
+      .page {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(20, 18, 35, 0.18) 0%,
+          rgba(255, 255, 255, 0.02) 40%,
+          rgba(255, 192, 220, 0.08) 100%
+        );
+        pointer-events: none;
+      }
+
+      .sparkle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+        box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+        animation: floatDot 5s ease-in-out infinite;
+      }
+
+      @keyframes floatDot {
+        0%, 100% {
+          transform: translateY(0);
+          opacity: 0.35;
+        }
+        50% {
+          transform: translateY(-10px);
+          opacity: 0.8;
+        }
+      }
+
+      .scene {
+        position: relative;
+        width: min(92vw, 430px);
+        height: min(88vh, 760px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .bouquet-wrap {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(85vw, 360px);
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .bouquet-wrap img {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.25));
+        transition: transform 0.2s ease;
+      }
+
+      .bouquet-wrap:hover img {
+        transform: scale(1.02);
+      }
+
+      .bouquet-wrap.bounce img {
+        animation: bounceBouquet 0.75s ease;
+      }
+
+      @keyframes bounceBouquet {
+        0% { transform: translateY(0) scale(1); }
+        18% { transform: translateY(-10px) scale(1.02); }
+        36% { transform: translateY(0) scale(1); }
+        54% { transform: translateY(-6px) scale(1.01); }
+        72% { transform: translateY(0) scale(1); }
+        86% { transform: translateY(-3px) scale(1.005); }
+        100% { transform: translateY(0) scale(1); }
+      }
+
+      .message {
+        position: absolute;
+        left: 50%;
+        bottom: 410px;
+        transform: translateX(-50%) translateY(16px) scale(0.96);
+        width: min(88vw, 360px);
+        padding: 18px 20px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: white;
+        text-align: center;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.45s ease,
+          transform 0.45s ease;
+      }
+
+      .message.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+
+      .message h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        line-height: 1.2;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .message p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      .hint {
+        position: absolute;
+        left: 50%;
+        bottom: 8px;
+        transform: translateX(-50%);
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 14px;
+        letter-spacing: 0.04em;
+        text-align: center;
+      }
+
+      .petal {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background: radial-gradient(circle at 30% 30%, #ffd8ea 0%, #f6a8c8 70%, #eb7cae 100%);
+        border-radius: 70% 30% 70% 30%;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .petal.fly {
+        animation: petalFly 1s ease-out forwards;
+      }
+
+      @keyframes petalFly {
+        0% {
+          opacity: 0;
+          transform: translate(0, 0) rotate(0deg) scale(0.6);
+        }
+        15% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.15);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .scene {
+          width: 100vw;
+          height: 100vh;
+        }
+
+        .bouquet-wrap {
+          width: min(88vw, 330px);
+          bottom: 26px;
+        }
+
+        .message {
+          width: min(90vw, 330px);
+          bottom: 360px;
+          padding: 16px 18px;
+        }
+
+        .message h1 {
+          font-size: 24px;
+        }
+
+        .message p {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="overlay"></div>
+
+      <span class="sparkle" style="left: 8%; top: 12%; animation-delay: 0s;"></span>
+      <span class="sparkle" style="left: 22%; top: 22%; animation-delay: 1s;"></span>
+      <span class="sparkle" style="left: 40%; top: 10%; animation-delay: 2s;"></span>
+      <span class="sparkle" style="left: 68%; top: 16%; animation-delay: 0.7s;"></span>
+      <span class="sparkle" style="left: 82%; top: 28%; animation-delay: 1.4s;"></span>
+      <span class="sparkle" style="left: 14%; top: 72%; animation-delay: 2.1s;"></span>
+      <span class="sparkle" style="left: 78%; top: 78%; animation-delay: 1.8s;"></span>
+      <span class="sparkle" style="left: 92%; top: 60%; animation-delay: 0.5s;"></span>
+
+      <div class="scene" id="scene">
+        <div class="message" id="message">
+          <h1>Chúc mừng 8/3</h1>
+          <p>
+            Chúc bạn luôn xinh đẹp, hạnh phúc, rạng rỡ và gặp thật nhiều điều
+            ngọt ngào trong cuộc sống. Mong mỗi ngày của bạn đều tràn đầy niềm vui
+            và yêu thương.
+          </p>
+        </div>
+
+        <div class="bouquet-wrap" id="bouquet">
+          <img src="hoahang.png" alt="Bó hoa" />
+        </div>
+
+        <div class="hint">Chạm vào bó hoa</div>
+      </div>
+    </div>
+
+    <script>
+      const bouquet = document.getElementById("bouquet");
+      const message = document.getElementById("message");
+      const scene = document.getElementById("scene");
+
+      function createPetals() {
+        const burstCount = 12;
+        for (let i = 0; i < burstCount; i++) {
+          const petal = document.createElement("span");
+          petal.className = "petal fly";
+
+          const angle = (Math.PI * 2 * i) / burstCount;
+          const distance = 50 + Math.random() * 70;
+          const tx = Math.cos(angle) * distance + "px";
+          const ty = Math.sin(angle) * distance - 30 + "px";
+          const rot = (-180 + Math.random() * 360) + "deg";
+
+          petal.style.setProperty("--tx", tx);
+          petal.style.setProperty("--ty", ty);
+          petal.style.setProperty("--rot", rot);
+
+          const rect = bouquet.getBoundingClientRect();
+          const sceneRect = scene.getBoundingClientRect();
+
+          petal.style.left = rect.left - sceneRect.left + rect.width / 2 + "px";
+          petal.style.top = rect.top - sceneRect.top + rect.height * 0.42 + "px";
+
+          scene.appendChild(petal);
+
+          petal.addEventListener("animationend", () => {
+            petal.remove();
+          });
+        }
+      }
+
+      function triggerEffect() {
+        bouquet.classList.remove("bounce");
+        void bouquet.offsetWidth;
+        bouquet.classList.add("bounce");
+
+        message.classList.add("show");
+        createPetals();
+      }
+
+      bouquet.addEventListener("click", triggerEffect);
+      bouquet.addEventListener("touchstart", triggerEffect, { passive: true });
+    </script>
+  </body>
+</html>
